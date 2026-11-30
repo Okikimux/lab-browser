@@ -1,18 +1,20 @@
-# Lab Browser — redesigned UI
+# Lab Browser
 
-A browser-style web dashboard with a conventional desktop browser layout inspired by familiar browser patterns: compact tab strip, navigation controls, rounded omnibox, bookmarks bar, and a clean new-tab search page.
+A lightweight, responsive browser-style web app with an embedded browsing view where sites allow it.
 
-## Run
-Open `index.html` in a modern browser, or deploy the file to a static host such as Netlify, Vercel, or GitHub Pages.
+## Run locally
+Serve this folder from a local web server (recommended for service-worker support), or deploy it to a static HTTPS host such as GitHub Pages or Vercel. Opening `index.html` directly also works for the core UI, but offline installation requires HTTPS or localhost.
 
 ## Features
-- Add, edit, delete and organise bookmarks into folders
-- Bookmarks bar and new-tab shortcuts
-- Multiple tab UI, back/forward/reload/home controls
-- Local browsing history and private-session history suppression
-- Google, Bing or DuckDuckGo search
+- Multiple tabs with independent URL and back/forward stacks
+- Embedded website view with external-browser fallback for sites that block framing
+- Bookmarks with folders, editing, deletion, bookmarks bar and new-tab shortcuts
+- Local browsing history with clear-history control
+- Private-session toggle that suppresses Lab Browser local history writes
+- Download link tracker (actual file transfer is handled by the device/browser)
+- Google, Bing and DuckDuckGo search options
 - Light, dark and system themes
-- Downloads guidance
+- PWA manifest and service-worker caching for the app shell
 
-## Browser-engine limitation
-This is a website-based browser interface, not a standalone Chromium/WebKit browser engine. Websites that block embedding open in a separate browser tab. Download handling is provided by the host browser. Local data is stored in localStorage on this device.
+## Important limitations
+Lab Browser is a web app, not a standalone Chromium/WebKit browser engine. Websites can block iframe embedding, and browser security rules prevent this app from controlling cross-origin page navigation or downloads like a native browser. The downloads page tracks links; it does not manage the device's download queue. Private mode only suppresses local history inside this app and does not provide network anonymity or erase browser/network logs. Data is stored locally in the browser profile and is not synced between devices.
