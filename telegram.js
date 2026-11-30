@@ -70,9 +70,10 @@
 
   if (typeof window.openExternal === 'function' && typeof tg.openLink === 'function') {
     const originalOpenExternal = window.openExternal;
-    window.openExternal = function () {
+    window.openExternal = function (url) {
       const tab = typeof window.current === 'function' ? window.current() : null;
-      if (tab && tab.url) tg.openLink(tab.url);
+      const target = url || (tab && tab.url);
+      if (target) tg.openLink(target);
       else originalOpenExternal();
     };
   }
