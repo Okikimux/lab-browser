@@ -69,4 +69,5 @@ function clearData(){if(!confirm('Delete all Lab Browser bookmarks and history?'
 $('webframe').addEventListener('load',()=>{if(current().url){$('status').textContent='Page loaded (if the site allows embedding)';$('embedFallback').classList.add('hidden')}});$('webframe').addEventListener('error',()=>{$('embedFallback').classList.remove('hidden')});
 $('engine').value=localStorage.getItem('lab_engine')||'google';applyTheme();renderTabs();renderTiles();renderBookmarkBar();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+</script><script src="./telegram.js"></script>
+</body></html>
