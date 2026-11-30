@@ -31,3 +31,18 @@ Lab Browser can also be opened inside Telegram as a Mini App. The optional `tele
 4. For a profile-level **Launch app** button, use BotFather's Mini App settings to configure the Main Mini App with the same HTTPS URL.
 
 No bot token is required for this client-side launch setup. Do not put a bot token in frontend code.
+
+## Native Android browser
+
+A separate Android application project is now maintained in [`native-android/`](native-android/). It uses Android System WebView to load websites as top-level pages rather than embedding them in an iframe. This is the route for websites that refuse iframe embedding.
+
+### Build the Android app
+
+Open `native-android/` in Android Studio with JDK 17 and Android SDK 35, sync Gradle, then run the `app` configuration on a device or emulator. See [native Android setup and security notes](native-android/README.md).
+
+### Two complementary clients
+
+- **Telegram Mini App:** quick access to Lab Browser's web interface, saved launchpad and browser tools. Telegram controls the underlying WebView; incompatible sites open using Telegram's supported external-link flow.
+- **Native Android app:** full-page navigation using Android System WebView, with independent tabs, back/forward, downloads through Android DownloadManager and Safe Browsing/TLS protections.
+
+The native app is a separate Android build; it is not installed into Telegram. Android WebView is more compatible with normal top-level browsing than an iframe, but it is not a separately bundled Chromium browser and cannot guarantee compatibility with every website.
