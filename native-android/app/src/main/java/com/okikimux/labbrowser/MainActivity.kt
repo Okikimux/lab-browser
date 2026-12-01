@@ -69,7 +69,7 @@ class MainActivity : ComponentActivity() {
             setBackgroundColor(Color.rgb(245, 246, 248))
         }
         address = EditText(this).apply {
-            singleLine = true; hint = "Search or enter address"; textSize = 15f
+            setSingleLine(true); hint = "Search or enter address"; textSize = 15f
             imeOptions = EditorInfo.IME_ACTION_GO; setPadding(14, 0, 14, 0); setBackgroundColor(Color.WHITE)
             setOnEditorActionListener { _, action, event ->
                 if (action == EditorInfo.IME_ACTION_GO || event?.keyCode == KeyEvent.KEYCODE_ENTER) { navigate(text.toString()); true } else false
